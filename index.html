@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Revisión INR</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Revisión INR">
+<meta name="theme-color" content="#1d1d1f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="bar">
+  <button data-h="pluma" class="herr" aria-pressed="true">Pluma</button>
+  <button data-h="resaltar" class="herr" aria-pressed="false">Resaltador</button>
+  <button data-h="seccion" class="herr" aria-pressed="false">Sección</button>
+  <button data-h="nota" class="herr" aria-pressed="false">Nota</button>
+  <button data-h="borrar" class="herr" aria-pressed="false">Borrador</button>
+  <span class="sep"></span>
+  <span id="cats"></span>
+  <span class="sep"></span>
+  <button id="deshacer">Deshacer</button>
+  <button id="dedo" aria-pressed="false">Con el dedo</button>
+  <button id="dividir" aria-pressed="false">Bibliografía al lado</button>
+  <span class="flex"></span>
+  <span id="estado"></span>
+  <button id="guardar" class="fuerte">Guardar en GitHub</button>
+  <button id="llave">Llave</button>
+</div>
+
+<div id="paneles">
+  <section class="panel" id="p1">
+    <header><button class="abrir">Abrir documento</button><span class="titulo">Ningún documento abierto</span>
+      <button class="zm" data-z="-1" aria-label="Reducir">−</button><button class="zm" data-z="1" aria-label="Ampliar">+</button></header>
+    <div class="scroll"><p class="vacio">Toca «Abrir documento» para elegir un capítulo de la tesis.</p></div>
+  </section>
+  <section class="panel" id="p2" hidden>
+    <header><button class="abrir">Abrir documento</button><span class="titulo">Ningún documento abierto</span>
+      <button class="zm" data-z="-1" aria-label="Reducir">−</button><button class="zm" data-z="1" aria-label="Ampliar">+</button></header>
+    <div class="scroll"><p class="vacio">Toca «Abrir documento» para elegir una referencia de la bibliografía.</p></div>
+  </section>
+</div>
+
+<dialog id="dlg-llave">
+  <form method="dialog">
+    <h2>Llave de GitHub</h2>
+    <p>La app necesita una llave (token) para leer tus repositorios privados. Se guarda solo en este iPad y nunca se sube a ningún lado.</p>
+    <ol>
+      <li>En GitHub: Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token.</li>
+      <li>Repository access: «Only select repositories», marca <b>INR</b> e <b>INR-bibliografia</b>.</li>
+      <li>Permissions, Repository permissions, <b>Contents: Read and write</b>.</li>
+      <li>Copia la llave y pégala aquí.</li>
+    </ol>
+    <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
+    <div class="fila"><button value="cancelar">Cancelar</button><button id="ok-llave" value="ok" class="fuerte">Guardar llave</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-docs">
+  <div class="fila"><button id="tab-tesis" aria-pressed="true">Tesis (INR)</button><button id="tab-biblio" aria-pressed="false">Bibliografía</button>
+    <span class="flex"></span><button id="cerrar-docs">Cerrar</button></div>
+  <input id="filtro" type="search" placeholder="Buscar por nombre...">
+  <div id="lista"></div>
+</dialog>
+
+<dialog id="dlg-nota">
+  <form method="dialog">
+    <h2>Nota</h2>
+    <textarea id="txt-nota" rows="4" placeholder="Escribe la nota (también puedes dictarla con el teclado)"></textarea>
+    <div class="fila"><button value="cancelar">Cancelar</button><button value="ok" class="fuerte">Poner nota</button></div>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
